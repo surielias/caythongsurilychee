@@ -1,5 +1,5 @@
 // Only the encrypted envelope travels in the recipient URL. No mailbox or address book.
-export const publicPage='https://surielias.github.io/noel-ascii-3d/';
+export const publicPage='https://surielias.github.io/caythongsurilychee/';
 export const senderPage='https://noel-ascii-3d-vl7.meo-moe-4301.chatgpt.site/gui';
 const utf8=new TextEncoder();
 export function simpleName(name){

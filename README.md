@@ -2,7 +2,7 @@
 
 Tán cây hiện dần, từng vòng kim tuyến quấn quanh cành rồi các quả châu và năm hộp quà lần lượt xuất hiện. Trang vẽ lại cảnh 3D trên lưới 180 × 96 ký tự và tự điều chỉnh theo màn hình.
 
-[Mở cây thông](https://surielias.github.io/noel-ascii-3d/) · [Soạn thư gửi qua Gmail](https://noel-ascii-3d-vl7.meo-moe-4301.chatgpt.site/gui)
+[Mở cây thông](https://surielias.github.io/caythongsurilychee/) · [Soạn thư gửi qua Gmail](https://noel-ascii-3d-vl7.meo-moe-4301.chatgpt.site/gui)
 
 ## Thư Giáng sinh
 

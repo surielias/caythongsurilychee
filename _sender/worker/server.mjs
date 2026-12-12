@@ -1,7 +1,7 @@
 const assets=/* ASSETS */{};
 const gmail='connector_2128aebfecb84f64a069897515042a44';
 const signIn='/signin-with-chatgpt?return_to=%2Fgui';
-const recipientPage='https://surielias.github.io/noel-ascii-3d/#gift=';
+const recipientPage='https://surielias.github.io/caythongsurilychee/#gift=';
 const encoder=new TextEncoder();
 const json=(data,status=200,headers={})=>Response.json(data,{status,headers:{
   'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...headers
