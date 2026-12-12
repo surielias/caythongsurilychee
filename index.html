@@ -69,7 +69,8 @@
           <label for="address">Email người nhận</label>
           <input id="address" type="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="minhanh@example.com">
           <small id="connection" role="status"></small>
-          <a class="login" id="login" target="_top" hidden>Đăng nhập để gửi</a>
+          <button class="login" type="button" id="login" hidden>Đăng nhập bằng Google</button>
+          <a class="login" id="draft" target="_blank" rel="noopener noreferrer" hidden>Mở Gmail để gửi thư ↗</a>
         </div>
       </div>
       <textarea required maxlength="2000" rows="6" id="message" placeholder="Giáng sinh này, mình ước…" aria-label="Nội dung thư"></textarea>

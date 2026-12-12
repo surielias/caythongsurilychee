@@ -1,6 +1,6 @@
 // Only the encrypted envelope travels in the recipient URL. No mailbox or address book.
-export const publicPage='https://surielias.github.io/caythongsurilychee/';
-export const senderPage='https://noel-ascii-3d-vl7.meo-moe-4301.chatgpt.site/gui';
+export const publicPage=typeof location!=='undefined' && location.hostname==='caythongsurilychee.vercel.app'
+  ?'https://caythongsurilychee.vercel.app/':'https://surielias.github.io/caythongsurilychee/';
 const utf8=new TextEncoder();
 export function simpleName(name){
   return name.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').replace(/\s+/gu,' ');
