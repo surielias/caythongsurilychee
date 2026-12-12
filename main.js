@@ -12,21 +12,39 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let width,height,scale,flakes=[],dirty=true;
 let elapsed=reduced?11.6:0,paused=reduced,clock=0,last=0,previous=-1;
 let turn=0,drag=null,velocity=0,cx,cy,starX,starY,held=false,stored=true;
-let fxEnd=0;
+let fxEnd=0,deliveryNote='',afterFlight=null;
 const magic=lightShow(get('magic'),reduced,()=>{
   held=true;
   screen.classList.remove('flying');
   screen.querySelector('.controls').inert=false;
-  note(stored?'Chạm vào ngôi sao để đọc lại thư.':'Thư chỉ được giữ trong lần mở này.');
+  note(deliveryNote||(stored?'Chạm vào ngôi sao để đọc lại thư.':'Thư chỉ được giữ trong lần mở này.'));
+  afterFlight?.();afterFlight=null;dirty=true;
   reveal();
 });
-const letters=letterbox(ok=>{
+const letters=letterbox((ok,notice='',after=null)=>{
   if(magic.flying)return;
-  stored=ok;held=false;elapsed=Math.max(elapsed,3.04);dirty=true;
+  deliveryNote=notice;afterFlight=after;stored=ok;held=false;elapsed=Math.max(elapsed,3.04);dirty=true;
   screen.classList.add('flying');
   get('notice').classList.remove('shown');
+  get('invitation').hidden=true;
   screen.querySelector('.controls').inert=true;
   magic.send(clock);
+});
+if(letters.incoming)elapsed=11.6;
+const presents=[
+  [-157,149,52,65,4.84,'tím'],[-87,190,69,68,5.64,'xanh lá'],
+  [0,203,46,43,6.40,'đỏ ở giữa'],[89,185,66,58,3.25,'xanh dương'],[162,151,58,66,4.01,'đỏ bên phải']
+].map(([x,y,w,h,at,color])=>{
+  const button=document.createElement('button');
+  button.className='present';button.hidden=true;
+  button.setAttribute('aria-label','Mở hộp quà '+color);
+  button.onclick=()=>{
+    if(magic.flying)return;
+    tap(cx+x*scale,cy+y*scale,true);
+    letters.receive();
+  };
+  get('presents').append(button);
+  return {button,x,y,w,h,at};
 });
 const audio=audioPanel(size);
 const wall=backgrounds(()=>{dirty=true;});
@@ -42,6 +60,10 @@ function size(){
   const available=Math.max(110,height-inset-top);
   scale=Math.min(available*(full?.889:.924)/470,(width-left)*.923/410);
   cx=width/2+left/2;cy=top+available/2;
+  for(const {button,x,y,w,h} of presents){
+    Object.assign(button.style,{left:cx+x*scale+'px',top:cy+y*scale+'px',
+      width:Math.max(40,w*scale)+'px',height:Math.max(40,h*scale)+'px'});
+  }
   const ratio=Math.min(1.5,window.devicePixelRatio||1);
   sky.width=Math.round(width*ratio);sky.height=Math.round(height*ratio);
   backdrop.setTransform(ratio,0,0,ratio,0,0);
@@ -97,6 +119,7 @@ function paint(now){
     starY=cy+(89.5-537.6*.542)*scale;
     star.style.left=starX+'px';star.style.top=starY+'px';
     star.hidden=t<2.56||magic.flying;
+    for(const {button,at} of presents)button.hidden=t<at||magic.flying;
     previous=tick;
   }
   if(held&&!letters.hasLetters){held=false;fxEnd=clock+.1;}
@@ -143,6 +166,7 @@ function tap(x,y,big=false){
 star.onclick=()=>{
   if(magic.flying)return;
   if(letters.hasLetters)letters.show();
+  else if(letters.incoming)letters.receive();
   else {tap(starX,starY,true);get('write').click();}
 };
 get('expand').hidden=!document.fullscreenEnabled;

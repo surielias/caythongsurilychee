@@ -1,3 +1,4 @@
+import {createLetters} from './letters.js';
 import {drawScene,themes} from './landscape.js';
 import {parseLink} from './youtube.js';
 
@@ -20,58 +21,13 @@ export function openPanel(dialog){
 for(const dialog of document.querySelectorAll('dialog')){
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{
-    if(e.target!==dialog)return;
+    if(e.target!==dialog||dialog.querySelector('.close').disabled)return;
     const rect=dialog.getBoundingClientRect();
     if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();
   });
 }
 
-export function letterbox(send){
-  const dialog=get('letter'), message=get('message'), list=read('letters',[]);
-  let index=0, confirm=false;
-  function ready(){
-    get('length').textContent=message.value.length+' / 2000';
-    get('send').disabled=!message.value.trim();
-  }
-  function compose(){
-    get('saved').hidden=true;get('compose').hidden=false;
-    get('letters').hidden=!list.length;
-    dialog.setAttribute('aria-labelledby','letter-title');
-    ready();openPanel(dialog);message.focus({preventScroll:true});
-  }
-  function show(id=0){
-    if(!list.length)return compose();
-    index=id;
-    get('compose').hidden=true;get('saved').hidden=false;
-    dialog.setAttribute('aria-labelledby','archive-title');
-    const item=list[id];get('text').textContent=item.content;
-    get('date').textContent=new Date(item.date).toLocaleString('vi-VN',{dateStyle:'long',timeStyle:'short'});
-    get('prev').disabled=id===0;get('next').disabled=id===list.length-1;
-    get('number').textContent=(id+1)+' / '+list.length;
-    get('forget').textContent='Xóa thư';confirm=false;
-    openPanel(dialog);get('text').scrollTop=0;
-  }
-  get('compose').onsubmit=e=>{
-    e.preventDefault();
-    if(!message.value.trim())return;
-    list.unshift({content:message.value.trim(),date:Date.now()});
-    const stored=save('letters',list);
-    message.value='';ready();dialog.close();send(stored);
-  };
-  get('again').onclick=()=>{dialog.close();send(true);};
-  get('write').onclick=compose;
-  get('letters').onclick=()=>show();
-  get('writeMore').onclick=compose;
-  get('prev').onclick=()=>show(index-1);get('next').onclick=()=>show(index+1);
-  get('forget').onclick=()=>{
-    if(!confirm){confirm=true;get('forget').textContent='Xác nhận xóa';return;}
-    list.splice(index,1);
-    if(!save('letters',list))get('privacy').textContent='Không lưu được thay đổi trên thiết bị này.';
-    show(Math.min(index,list.length-1));
-  };
-  message.addEventListener('input',ready);
-  return {show,get hasLetters(){return list.length>0;}};
-}
+export function letterbox(send){return createLetters(send,read,save);}
 
 export function audioPanel(onResize){
   const dialog=get('audioBox'), music=get('music'), player=get('player');

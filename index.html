@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Ngắm từng nhánh thông, dây kim tuyến và những quả châu hiện lên bằng ký tự ASCII trong tuyết rơi.">
   <title>Cây thông Noel 3D · ASCII</title>
@@ -19,6 +20,8 @@
     </div>
     <canvas id="magic" aria-hidden="true"></canvas>
     <button id="star" aria-label="Chạm vào ngôi sao" hidden></button>
+    <div id="presents"></div>
+    <button id="invitation" hidden><span aria-hidden="true">✦</span> Bạn có thư! Chạm vào một hộp quà.</button>
     <audio id="music" src="noel.m4a" preload="none" loop></audio>
     <div class="controls" role="group" aria-label="Điều khiển hiệu ứng">
       <button id="write" class="named" aria-label="Viết thư" aria-keyshortcuts="L" title="Viết thư (L)">
@@ -50,21 +53,64 @@
   </main>
   <dialog id="letter" aria-labelledby="letter-title">
     <button type="button" class="close" aria-label="Đóng"></button>
-    <form id="compose">
+    <form id="compose" autocomplete="off">
       <div class="postmark" aria-hidden="true"><svg viewBox="0 0 80 54" fill="none" stroke="currentColor"><circle cx="52" cy="27" r="24"/><circle cx="52" cy="27" r="20"/><path d="M52 13v28M40 20l24 14M40 34l24-14M48 16l4 4 4-4M48 38l4-4 4 4M40 25l6-1-1-6M59 36l-1-6 6-1M40 29l6 1-1 6M59 18l-1 6 6 1M0 23q8-6 16 0t17 0M0 29q8-6 16 0t17 0M0 35q8-6 16 0t17 0"/></svg></div>
       <h2 id="letter-title">Gửi ngôi sao,</h2>
+      <div class="modes" role="group" aria-label="Cách gửi thư">
+        <button type="button" id="personal" aria-pressed="true">Cho mình</button>
+        <button type="button" id="byMail" aria-pressed="false">Gửi qua Gmail</button>
+        <button type="button" id="byLink" aria-pressed="false">Tạo link</button>
+      </div>
+      <div id="addressee" hidden>
+        <label for="recipient">Tên người nhận</label>
+        <input id="recipient" placeholder="Ví dụ, Minh Anh" maxlength="80" aria-describedby="hintName">
+        <small id="hintName">Người nhận sẽ dùng tên này để mở quà.</small>
+        <div id="mailFields" hidden>
+          <label for="address">Email người nhận</label>
+          <input id="address" type="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="minhanh@example.com">
+          <small id="connection" role="status"></small>
+          <a class="login" id="login" target="_top" hidden>Đăng nhập để gửi</a>
+        </div>
+      </div>
       <textarea required maxlength="2000" rows="6" id="message" placeholder="Giáng sinh này, mình ước…" aria-label="Nội dung thư"></textarea>
       <div class="letter-meta"><small id="privacy">Thư chỉ lưu trong trình duyệt này.</small><small id="length">0 / 2000</small></div>
+      <div id="sendStatus" class="feedback" role="status" hidden></div>
       <div class="letter-actions"><button type="button" id="letters" class="plain" hidden>Thư đã gửi</button><button class="primary" id="send" disabled>Gửi lên ngôi sao <span aria-hidden="true">✦</span></button></div>
     </form>
     <section id="saved" hidden>
       <h2 id="archive-title">Thư trên ngôi sao</h2>
       <p id="date"></p><article id="text"></article>
+      <div id="share" hidden>
+        <button type="button" class="plain" id="copy">Sao chép link nhận thư</button>
+        <input type="text" id="copyText" readonly hidden aria-label="Link nhận thư">
+        <small id="copied" role="status"></small>
+      </div>
       <div class="letter-meta">
         <div class="paging"><button id="prev" class="plain" aria-label="Thư trước">‹</button><small id="number"></small><button id="next" class="plain" aria-label="Thư sau">›</button></div>
         <button id="forget" class="plain">Xóa thư</button>
       </div>
       <div class="letter-actions"><button id="again" class="plain">Xem lại hiệu ứng</button><button id="writeMore" class="primary">Viết thư mới</button></div>
+    </section>
+  </dialog>
+  <dialog id="gift" aria-labelledby="giftTitle">
+    <button class="close" aria-label="Đóng"></button>
+    <div class="stamp" aria-hidden="true">✴</div>
+    <h2 id="giftTitle">Quà dành cho ai?</h2>
+    <form id="unlock" autocomplete="off">
+      <label for="keyName">Nhập tên của bạn để mở thư</label>
+      <input id="keyName" required maxlength="80" placeholder="Tên của bạn" aria-describedby="nameHelp">
+      <small id="nameHelp">Bạn có thể viết không dấu, không cần viết hoa.</small>
+      <div id="giftStatus" class="feedback" role="status" hidden></div>
+      <button id="unseal" class="primary wide">Mở thư ✦</button>
+    </form>
+    <section id="received" hidden>
+      <p id="written"></p>
+      <article id="bodyText" tabindex="0"></article>
+      <button id="readDone" class="primary">Gấp thư lại</button>
+    </section>
+    <section id="emptyGift" hidden>
+      <p id="emptyHint">Hãy mở đường link riêng trong email hoặc tin nhắn của người gửi, rồi chạm vào một hộp quà bất kỳ.</p>
+      <button id="give" class="primary wide">Viết thư tặng ai đó</button>
     </section>
   </dialog>
   <dialog id="audioBox" aria-labelledby="music-title">

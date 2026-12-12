@@ -122,3 +122,51 @@ label{font-size:.9375rem;font-weight:500}
  #letter .letter-actions{flex-wrap:wrap;gap:4px}
  #letter .letter-meta{margin-bottom:15px}
 }
+
+@font-face{font-family:"Noto Serif Noel";src:url("./Letter-Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:"Noto Serif Noel";src:url("./Letter-Italic.woff") format("woff");font-style:italic;font-display:swap}
+:root{--pen:"Noto Serif Noel","Times New Roman",serif}
+#letter h2,#gift h2{font-family:var(--pen);line-height:1.45;letter-spacing:-.035em;overflow-wrap:anywhere}
+#letter-title{padding-right:68px}
+#letter h2{font-size:clamp(1.4rem,5.8vw,1.82rem);margin:0 0 16px}
+#message,#text,#bodyText{font:1.08rem/34px var(--pen);font-synthesis:none;display:block;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;
+  color:#223d33;background:repeating-linear-gradient(transparent 0px 33px,#335c4826 33px 34px);max-height:38dvh}
+#message:focus{outline:none}
+#letter small,#gift small{color:#605e51}
+#letter .letter-meta{align-items:baseline;gap:15px;margin:12px 0 18px}
+#letter .letter-actions{flex-wrap:wrap}
+#date{overflow-wrap:anywhere}
+.modes{display:flex;align-items:stretch;background:#dfdbc678;border-radius:24px;padding:4px;margin-bottom:18px}
+.modes button{font-size:.86rem;min-height:36px;flex:1 1 auto;border-radius:20px;transition:background .2s}
+.modes [aria-pressed="true"]{background:#fffaf0;font-weight:600;box-shadow:0 1px 4px #564e3821}
+#addressee label,#gift label{display:block;font-weight:600;font-size:.87rem;margin:10px 0 4px}
+#addressee input,#gift input,#copyText{width:100%;border:1px solid #234a3a47;border-radius:8px;background:#fffcf6ad;color:#173b31;padding:9px 12px;font:1rem/1.55 var(--pen);margin-bottom:4px}
+#addressee input:focus,#gift input:focus{outline:1px solid var(--green);outline-offset:0}
+#addressee{margin-bottom:14px}
+#connection,#hintName{line-height:1.5}
+#connection:empty{display:none}
+.login{display:inline-block;font-size:.9rem;font-weight:600;margin-top:6px;text-underline-offset:3px;color:var(--green)}
+#letter .sharing #message{height:clamp(102px,18dvh,170px)}
+#gift{padding:36px;width:min(466px,calc(100vw - 30px));border-radius:11px;box-shadow:0 26px 110px #0009;color:var(--green);color-scheme:light;background:radial-gradient(ellipse at 0 0,#fffaf0,#f8efdb)}
+#gift .stamp{margin-bottom:10px;font-size:2rem;line-height:1;color:#a44336}
+#gift h2{font-style:italic;font-size:1.7rem;margin-bottom:16px}
+#gift .primary{background:var(--green);color:var(--cream);margin-top:22px}
+#gift #written{font-size:.85rem;color:#865946}
+#gift #bodyText{min-height:102px;max-height:46dvh}
+#readDone{display:flex;margin-left:auto}
+.feedback{font-size:.875rem;color:#8c3127;line-height:1.55;margin:10px 0}
+#share{margin-top:10px}
+.present{position:absolute;transform:translate(-50%,-50%);border-radius:25%;background:none}
+.present:hover,.present:focus-visible{background:radial-gradient(#ffecad33,transparent 73%);box-shadow:0 0 24px #ffc75e30;color:var(--gold)}
+#invitation{position:absolute;top:max(15px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#101311dc;box-shadow:0 0 0 1px #ffda913d;border-radius:29px;gap:8px;padding:10px 17px;color:var(--cream);font-size:.9rem;width:max-content;max-width:96%}
+#invitation span{color:var(--gold)}
+@media(max-width:490px){
+  #gift{padding:28px 22px}
+  #gift h2{font-size:1.5rem}
+  #letter .postmark{top:22px;right:35px;width:53px}
+  #letter-title{padding-right:55px}
+  .modes button{font-size:.78rem}
+  #message,#text,#bodyText{font-size:1rem}
+  #invitation{font-size:.8rem;padding:9px 12px}
+}
+@media(max-height:550px){#invitation{font-size:.7rem;top:5px;padding:5px 12px}}
